@@ -1,0 +1,36 @@
+{
+  "hcp.encryption.at_rest": {
+    "storage": {
+      "encryption_enabled": true,
+      "algorithm": "AES256"
+    }
+  },
+  "hcp.iam.mfa_enforced": {
+    "iam": {
+      "mfa_enabled_for_all_users": true,
+      "human_user_count": 17
+    }
+  },
+  "hcp.audit.log_retention": {
+    "audit": {
+      "logging_enabled": true,
+      "retention_days": 180
+    }
+  },
+  "hcp.network.public_access_blocked": {
+    "network": {
+      "public_access_enabled": false
+    }
+  },
+  "hcp.key_rotation.enabled": {
+    "key_rotation": {
+      "enabled": true,
+      "interval_days": 365
+    }
+  },
+  "hcp.backup.cross_region_replication": {
+    "backup": {
+      "cross_region_replication_enabled": true
+    }
+  }
+}

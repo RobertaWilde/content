@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid82218",
+  "B": "/home/dev/feedback/uid82218",
+  "sha": "0e27979514ba45bffe23cdbbe49ae815519a4d05",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "ComplianceAsCode",
+    "repo": "content",
+    "sha": "0e27979514ba45bffe23cdbbe49ae815519a4d05"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "content",
+    "cloneUrl": "https://github.com/RobertaWilde/content.git"
+  },
+  "at": "2026-12-12T01:19:17.500Z"
+}

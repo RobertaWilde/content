@@ -1,0 +1,44 @@
+{
+  "cloud": "aws",
+  "scan_id": "aws-hybrid-baseline-20261212",
+  "generated_at": "2026-12-12T08:00:00+08:00",
+  "provider": "AWS",
+  "results": [
+    {
+      "rule_id": "aws_s3_default_encryption_enabled",
+      "reported_status": "COMPLIANT",
+      "resource": "arn:aws:s3:::example-security-logs",
+      "detail": "SSE-S3 default encryption is enabled"
+    },
+    {
+      "rule_id": "aws_iam_user_mfa_enabled",
+      "reported_status": "PASS",
+      "resource": "AWS account 123456789012",
+      "detail": "All 17 human users have MFA devices"
+    },
+    {
+      "rule_id": "aws_cloudtrail_multi_region_logging",
+      "reported_status": "COMPLIANT",
+      "resource": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org-trail",
+      "detail": "Multi-region trail logs to S3 with 180-day retention"
+    },
+    {
+      "rule_id": "aws_s3_block_public_access",
+      "reported_status": "PASS",
+      "resource": "arn:aws:s3:::example-security-logs",
+      "detail": "BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy and RestrictPublicBuckets are true"
+    },
+    {
+      "rule_id": "aws_kms_key_rotation_enabled",
+      "reported_status": "COMPLIANT",
+      "resource": "arn:aws:kms:us-east-1:123456789012:key/example-key",
+      "detail": "Annual automatic key rotation is enabled"
+    },
+    {
+      "rule_id": "aws_backup_cross_region_copy",
+      "reported_status": "PASS",
+      "resource": "AWS Backup vault example-vault",
+      "detail": "Cross-region copy job targets ap-southeast-1"
+    }
+  ]
+}

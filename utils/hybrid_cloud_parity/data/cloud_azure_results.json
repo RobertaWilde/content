@@ -1,0 +1,44 @@
+{
+  "cloud": "azure",
+  "scan_id": "azure-hybrid-baseline-20261212",
+  "generated_at": "2026-12-12T08:05:00+08:00",
+  "provider": "Microsoft Azure",
+  "results": [
+    {
+      "rule_id": "azure_storage_encryption_enabled",
+      "reported_status": "Compliant",
+      "resource": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-security/providers/Microsoft.Storage/storageAccounts/secstore",
+      "detail": "Encryption at rest uses Microsoft-managed keys"
+    },
+    {
+      "rule_id": "azure_ad_user_mfa_required",
+      "reported_status": "Enabled",
+      "resource": "Microsoft Entra ID tenant example.onmicrosoft.com",
+      "detail": "Conditional Access requires MFA for all human users"
+    },
+    {
+      "rule_id": "azure_monitor_diagnostic_log_retention",
+      "reported_status": "Compliant",
+      "resource": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-security/providers/Microsoft.Storage/storageAccounts/secstore",
+      "detail": "Diagnostic logs retained for 180 days in Log Analytics"
+    },
+    {
+      "rule_id": "azure_storage_allow_blob_public_access_disabled",
+      "reported_status": "Passed",
+      "resource": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-security/providers/Microsoft.Storage/storageAccounts/secstore",
+      "detail": "allowBlobPublicAccess is false"
+    },
+    {
+      "rule_id": "azure_keyvault_key_rotation_policy",
+      "reported_status": "Compliant",
+      "resource": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-security/providers/Microsoft.KeyVault/vaults/sec-kv",
+      "detail": "Rotation policy interval is 12 months"
+    },
+    {
+      "rule_id": "azure_recovery_services_cross_region_restore",
+      "reported_status": "Passed",
+      "resource": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-security/providers/Microsoft.RecoveryServices/vaults/sec-rsv",
+      "detail": "Cross-region restore is enabled to the paired region"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+version: "1.0"
+baseline_id: hybrid-cloud-security-baseline
+title: Hybrid cloud security baseline parity
+max_overhead_ratio: 1.2
+description: >-
+  Canonical checks shared by two cloud providers. Provider-specific rule IDs
+  and status vocabularies are mapped to one canonical verdict, while the
+  assertion is evaluated against independent observed state.
+
+checks:
+  - id: hcp.encryption.at_rest
+    title: Cloud object storage encryption at rest is enabled
+    severity: high
+    assertion:
+      path: storage.encryption_enabled
+      op: eq
+      value: true
+      type: bool
+    clouds:
+      aws:
+        rule_id: aws_s3_default_encryption_enabled
+        status_map:
+          COMPLIANT: pass
+          PASS: pass
+          HEALTHY: pass
+          NON_COMPLIANT: fail
+          FAIL: fail
+      azure:
+        rule_id: azure_storage_encryption_enabled
+        status_map:
+          Compliant: pass
+          Passed: pass
+          Healthy: pass
+          NonCompliant: fail
+          Failed: fail
+
+  - id: hcp.iam.mfa_enforced
+    title: All human IAM users have MFA enabled
+    severity: high
+    assertion:
+      path: iam.mfa_enabled_for_all_users
+      op: eq
+      value: true
+      type: bool
+    clouds:
+      aws:
+        rule_id: aws_iam_user_mfa_enabled
+        status_map:
+          COMPLIANT: pass
+          PASS: pass
+          NON_COMPLIANT: fail
+      azure:
+        rule_id: azure_ad_user_mfa_required
+        status_map:
+          Compliant: pass
+          Enabled: pass
+          NonCompliant: fail
+          Disabled: fail
+
+  - id: hcp.audit.log_retention
+    title: Cloud audit logs are enabled and retained for at least 90 days
+    severity: high
+    assertion:
+      all:
+        - path: audit.logging_enabled
+          op: eq
+          value: true
+          type: bool
+        - path: audit.retention_days
+          op: gte
+          value: 90
+    clouds:
+      aws:
+        rule_id: aws_cloudtrail_multi_region_logging
+        status_map:
+          COMPLIANT: pass
+          PASS: pass
+          NON_COMPLIANT: fail
+      azure:
+        rule_id: azure_monitor_diagnostic_log_retention
+        status_map:
+          Compliant: pass
+          Passed: pass
+          NonCompliant: fail
+
+  - id: hcp.network.public_access_blocked
+    title: Managed storage and key services block public network access
+    severity: high
+    assertion:
+      path: network.public_access_enabled
+      op: eq
+      value: false
+      type: bool
+    clouds:
+      aws:
+        rule_id: aws_s3_block_public_access
+        status_map:
+          COMPLIANT: pass
+          PASS: pass
+          NON_COMPLIANT: fail
+      azure:
+        rule_id: azure_storage_allow_blob_public_access_disabled
+        status_map:
+          Compliant: pass
+          Passed: pass
+          NonCompliant: fail
+
+  - id: hcp.key_rotation.enabled
+    title: Customer-managed encryption keys rotate at least annually
+    severity: medium
+    assertion:
+      all:
+        - path: key_rotation.enabled
+          op: eq
+          value: true
+          type: bool
+        - path: key_rotation.interval_days
+          op: lte
+          value: 365
+    clouds:
+      aws:
+        rule_id: aws_kms_key_rotation_enabled
+        status_map:
+          COMPLIANT: pass
+          PASS: pass
+          NON_COMPLIANT: fail
+      azure:
+        rule_id: azure_keyvault_key_rotation_policy
+        status_map:
+          Compliant: pass
+          Passed: pass
+          NonCompliant: fail
+
+  - id: hcp.backup.cross_region_replication
+    title: Critical data has cross-region backup replication enabled
+    severity: medium
+    assertion:
+      path: backup.cross_region_replication_enabled
+      op: eq
+      value: true
+      type: bool
+    clouds:
+      aws:
+        rule_id: aws_backup_cross_region_copy
+        status_map:
+          COMPLIANT: pass
+          PASS: pass
+          NON_COMPLIANT: fail
+      azure:
+        rule_id: azure_recovery_services_cross_region_restore
+        status_map:
+          Compliant: pass
+          Passed: pass
+          NonCompliant: fail

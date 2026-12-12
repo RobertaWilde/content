@@ -459,6 +459,66 @@ To execute:
     $ ./utils/compare_results.py ssg_results.xml disa_results.xml
 ```
 
+### `utils/hybrid_cloud_parity/` &ndash; Reconcile two cloud baselines
+
+The `hybrid_cloud_parity` package handles the case where the same security
+control is scanned by two cloud providers with different rule IDs, status
+vocabularies, and value representations. It is a post-scan reconciliation
+layer: it reads already collected result artifacts and independent observed
+state, normalizes provider statuses through a canonical baseline, evaluates
+the shared assertion against evidence, and reports whether each cloud
+conclusion matches reality.
+
+The packaged example uses six controls covering encryption, MFA, audit
+retention, public network access, key rotation, and backup replication:
+
+```bash
+    $ python3 -m utils.hybrid_cloud_parity reconcile \
+        --baseline utils/hybrid_cloud_parity/data/canonical_baseline.yml \
+        --cloud-a utils/hybrid_cloud_parity/data/cloud_aws_results.json \
+        --cloud-b utils/hybrid_cloud_parity/data/cloud_azure_results.json \
+        --evidence utils/hybrid_cloud_parity/data/evidence.json \
+        --baseline-metrics utils/hybrid_cloud_parity/data/overhead_baseline.json \
+        --workers 4 \
+        --output /tmp/hybrid-cloud-parity-report.json
+```
+
+Cloud inputs may be JSON/YAML result bundles or XCCDF/ARF XML containing
+`rule-result` elements. The baseline maps each canonical check to
+provider-specific rule IDs and status aliases. Evidence is keyed by canonical
+check ID and contains the observed configuration used by the assertion
+evaluator. The report contains one per-check parity result, canonical verdict,
+both provider observations, thread-safe operation metrics, and the measured
+overhead ratio against the supplied positive baseline. The default ratio limit
+is `1.2`; a ratio above the limit makes the run fail with exit code `3`.
+
+Baseline loading follows primary baseline, last-good JSON cache, then the
+packaged fallback. A run using a cache or fallback marks
+`baseline.degraded` as `true`; `--strict-baseline` turns that condition into
+exit code `4`. Reconciliation tasks are independent and run through a bounded
+thread pool; counters are locked and report records are sorted by check ID.
+File outputs use atomic replace.
+
+Daily canonical results can be appended to a hash-chained JSONL ledger with
+`--drift-ledger` and `--snapshot-date`. Verify the latest seven consecutive
+days separately:
+
+```bash
+    $ python3 -m utils.hybrid_cloud_parity drift-check \
+        --history /tmp/hybrid-cloud-week.jsonl
+```
+
+The drift check verifies the hash chain, seven consecutive dates, unchanged
+canonical verdicts, and stable baseline checksums. It exits `0` when the week
+is stable and `2` when drift or chain damage is found. The focused tests cover
+contradictory conclusions, semantic normalization, the `1.2` boundary,
+fallback loading, concurrent ledger and reconciliation use, seven-day drift,
+XCCDF import, and the CLI exit codes:
+
+```bash
+    $ pytest tests/unit/utils/test_hybrid_cloud_parity.py
+```
+
 ### `utils/import_srg_spreadsheet.py` &ndash; Import changes made to an SRG Spreadsheet into the project
 
 This script will import changes from a SRG export spreadsheet.

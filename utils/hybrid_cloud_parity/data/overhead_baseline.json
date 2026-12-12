@@ -1,0 +1,7 @@
+{
+  "scope": "Reference cost for the six-check two-cloud parity example",
+  "elapsed_seconds": 0.05,
+  "operations": 1200,
+  "checks": 6,
+  "ratio_limit": 1.2
+}
